@@ -15,6 +15,12 @@ waits after local atomics, `resinfo` and uGPR writes, a use-after-free in array_
 sizes with graphics pipeline libraries; the heap budget shared across instances, with the vk_memory_budget helpers
 it needs; and the per-GPU descriptor prefetch and sampler preload limits.
 
+v0.0.10 adds 7 more (up to 2026-12-07): ir3 constant folding only when every use converts to the same size,
+`(ss)`/`(sy)` kept on jumps that opt_jump removes, register allocation comparing reloaded definitions when merging
+live-in predicates, no double rounding when folding 16-bit `ffma`, dot-product zero removal only under nnan and nsz,
+no GMEM blit-event resolves for 4444 and 1555 formats, and no dynamic descriptor offsets loaded for an empty
+fragment shader.
+
 ## Changes on top of Mesa
 
 - **UBWC swapchains** (since v0.0.9): on A8xx, R8G8B8A8 swapchain and AHB buffers are allocated compressed
