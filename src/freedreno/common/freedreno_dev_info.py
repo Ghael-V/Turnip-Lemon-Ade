@@ -52,6 +52,7 @@ quirk_names = {
     "QCTDD10982019": "double_pvtmem_size",
     "QCTDD11147232": "alias_mova",
     "QCTDD11183148": "alias_pred",
+    "QCTDD11454083": "indexed_draw_degenerate_prims",
     "QCTDD12766770": "r8g8_fc_alignment",
     "QCTDD13523866": "dummy_alu",
 }
