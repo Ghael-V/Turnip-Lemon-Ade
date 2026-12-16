@@ -21,6 +21,15 @@ live-in predicates, no double rounding when folding 16-bit `ffma`, dot-product z
 no GMEM blit-event resolves for 4444 and 1555 formats, and no dynamic descriptor offsets loaded for an empty
 fragment shader.
 
+v0.0.11 adds 22 more (up to 2026-12-15): the A830 workaround for GPU faults on indexed draws with many degenerate
+triangles (QCTDD11454083, KGSL only); no LRZ writes when the fragment shader reads input attachments;
+rasterization order access no longer carried over from a previously bound pipeline; ir3 merge-set interference
+checked per set (much faster register allocation for huge shaders) and the missing `icsel_eqz` in bit-size
+lowering; and NIR fixes: incorrect or NaN-unsafe algebraic patterns, the `ldexp`, `fpow` and non-32-bit
+`bitfield_insert` definitions, late `ibfe` folding with two constants, range analysis of `ishr` on negative
+sources, float-to-int conversions just below the minimum, large-constant offsets checked for every component,
+phi components read by if conditions kept by vector shrinking, and a typo in the `txd` to `txl` fold.
+
 ## Changes on top of Mesa
 
 - **UBWC swapchains** (since v0.0.9): on A8xx, R8G8B8A8 swapchain and AHB buffers are allocated compressed
