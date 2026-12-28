@@ -151,6 +151,11 @@ def add_fabs_fneg(pattern, replacements, commutative = True):
         result.append(to_tuple(curr))
     return result
 
+# Convenience function for use in replacement patterns that need to know
+# a->bit_size as a contant value in the replacement.
+def get_bit_size(a):
+    return ('bit_count', ('ior', a, -1))
+
 optimize_fcanonicalize = [
    # Eliminate all fcanonicalize if we are not required to flush denormals.
    # Technically this is inexact for the case where we don't know the denorms
