@@ -30,6 +30,12 @@ lowering; and NIR fixes: incorrect or NaN-unsafe algebraic patterns, the `ldexp`
 sources, float-to-int conversions just below the minimum, large-constant offsets checked for every component,
 phi components read by if conditions kept by vector shrinking, and a typo in the `txd` to `txl` fold.
 
+v0.0.12 adds 7 more (up to 2026-12-28): vertex shader constants kept when an indirect draw uploads its driver
+parameters (A750 and later); allocations checked against the heap budget before the kernel is asked for the memory;
+images larger than the advertised maximum refused with an error instead of overflowing, and 64-bit offsets and sizes
+in image layouts; and NIR fixes: 8 and 16-bit extracts from 64-bit values, constant folding of 64-bit bitfield
+extracts, and no reassociation of arithmetic across interpolation.
+
 ## Changes on top of Mesa
 
 - **UBWC swapchains** (since v0.0.9): on A8xx, R8G8B8A8 swapchain and AHB buffers are allocated compressed
